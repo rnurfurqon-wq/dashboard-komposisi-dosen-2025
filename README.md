@@ -11,6 +11,11 @@ Dashboard Power BI (format proyek `.pbip`) tentang komposisi dosen di Indonesia 
 | `data/Dosen_clean.csv` | 312.024 baris data dosen yang sudah dibersihkan |
 | `data/Prodi.csv` | 33.220 program studi beserta jumlah dosen tetap |
 
+## Versi web (Vercel)
+Folder `web/` berisi versi web dashboard yang sama: HTML statis, tanpa build, memakai data agregat `web/data.json` dan peta `web/geo.json`. `vercel.json` sudah mengarahkan Vercel ke folder ini. Cara deploy: import repo ini di [vercel.com/new](https://vercel.com/new), lalu klik **Deploy**.
+
+Batas provinsi diambil dan disederhanakan dari [ans-4175/peta-indonesia-geojson](https://github.com/ans-4175/peta-indonesia-geojson).
+
 ## Halaman dashboard
 1. **Kecukupan Dosen**: KPI, peta titik Indonesia (% prodi dengan < 5 dosen tetap per provinsi), bubble chart provinsi, serta % prodi kurang dosen per jenjang dan per bidang ilmu.
 2. **Sertifikasi & Karier**: status pegawai × sertifikasi, heatmap usia × jabatan, AI Key Influencers, ribbon chart jabatan per kelompok PT.

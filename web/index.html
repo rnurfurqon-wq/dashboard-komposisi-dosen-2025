@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komposisi Dosen di Indonesia 2025</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F3F5F9; --card:#FFFFFF; --line:#E3E6EB; --grid:#E9ECF1;
+  --txt:#191919; --txt2:#5F6670; --txt3:#8A919B; --navy:#16325C;
+  --blue:#257de0; --orange:#f47230; --aqua:#00b894; --gray:#C3C9D2;
+  --seq0:#FDEBDD; --seq1:#F6B48F; --seq2:#E57A45; --seq3:#B4431A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{padding:20px 28px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:24px;color:var(--navy);font-weight:600}
+.sub{color:var(--txt2);font-size:13px;margin-top:2px;max-width:760px}
+.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:7px;font:inherit;font-size:13px;color:var(--txt2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+nav.tabs{padding:4px 28px 0;display:flex;gap:4px;border-bottom:1px solid var(--line)}
+nav.tabs button{border:0;background:none;font:inherit;padding:10px 14px;color:var(--txt2);cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+nav.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--navy)}
+main{padding:18px 28px 40px}
+.page{display:none}.page.on{display:block}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.kpi .l{color:var(--txt2);font-size:12px}.kpi .v{font-size:28px;font-weight:600;color:var(--navy);letter-spacing:-.5px}
+.kpi .n{color:var(--txt3);font-size:11px}
+.two{grid-template-columns:1.35fr 1fr}.half{grid-template-columns:1fr 1fr}
+@media(max-width:980px){.two,.half{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card h2{font-size:14px;margin:0;font-weight:600}
+.card .cs{color:var(--txt2);font-size:12px;margin:2px 0 10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--txt2);margin-bottom:6px;align-items:center}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.axis text{fill:var(--txt2);font-size:11px}.axis line{stroke:var(--grid)}
+.lbl{fill:var(--txt);font-size:11px}.lbl-w{fill:#fff;font-size:11px;font-weight:600}
+.hit{cursor:default}
+#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 16px rgba(20,30,50,.12);border-radius:8px;padding:8px 10px;font-size:12px;display:none;z-index:9;max-width:260px}
+#tip b{display:block;margin-bottom:2px}
+.insights{margin:0;padding-left:18px;color:var(--txt);font-size:13px}.insights li{margin:4px 0}
+footer{color:var(--txt3);font-size:12px;padding:0 28px 30px}
+details{margin-top:8px;font-size:12px;color:var(--txt2)}
+table.t{border-collapse:collapse;width:100%;font-size:12px}table.t td,table.t th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right}table.t th:first-child,table.t td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Komposisi Dosen di Indonesia 2025</h1>
+    <div class="sub">328 ribu dosen di 33 ribu program studi. Kecukupan dosen tetap, sertifikasi & karier, serta gender & demografi.</div>
+  </div>
+  <div class="controls">
+    <span style="color:var(--txt2);font-size:12px">Kelompok PT</span>
+    <div class="seg" id="kel" role="group" aria-label="Filter kelompok perguruan tinggi"></div>
+  </div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-p="p1">1. Kecukupan Dosen</button>
+  <button role="tab" aria-selected="false" data-p="p2">2. Sertifikasi &amp; Karier</button>
+  <button role="tab" aria-selected="false" data-p="p3">3. Gender &amp; Demografi</button>
+</nav>
+<main>
+<section class="page on" id="p1">
+  <div class="grid kpis" id="k1"></div>
+  <div class="grid two">
+    <div class="card"><h2>Peta % prodi kekurangan dosen tetap</h2><div class="cs">Persentase prodi dengan kurang dari 5 dosen tetap. Arahkan kursor ke provinsi.</div><div id="map"></div><div class="legend" id="mapleg"></div></div>
+    <div class="card"><h2>Provinsi: rata-rata dosen tetap vs % prodi kurang</h2><div class="cs">Ukuran gelembung = jumlah prodi</div><div id="bubble"></div></div>
+  </div>
+  <div class="grid half" style="margin-top:16px">
+    <div class="card"><h2>% prodi kurang dosen per jenjang</h2><div class="cs">Prodi spesialis (Sp-1, Sp-2) paling kritis</div><div id="jenjang"></div></div>
+    <div class="card"><h2>% prodi kurang dosen per bidang ilmu</h2><div class="cs">Kesehatan &amp; Agama tertinggi</div><div id="bidang"></div></div>
+  </div>
+</section>
+<section class="page" id="p2">
+  <div class="grid kpis" id="k2"></div>
+  <div class="grid half">
+    <div class="card"><h2>Status pegawai × sertifikasi</h2><div class="cs">Porsi dosen tersertifikasi per status kepegawaian</div><div class="legend"><span><i class="sw" style="background:var(--aqua)"></i>Sertifikasi</span><span><i class="sw" style="background:var(--gray)"></i>Belum sertifikasi</span></div><div id="peg"></div></div>
+    <div class="card"><h2>Heatmap usia × jabatan akademik</h2><div class="cs">Jumlah dosen. Makin gelap = makin banyak.</div><div id="heat"></div></div>
+  </div>
+  <div class="grid half" style="margin-top:16px">
+    <div class="card"><h2>Jabatan akademik adalah “pintu” sertifikasi</h2><div class="cs">% tersertifikasi per jabatan dan per kelompok usia</div><div id="gate"></div></div>
+    <div class="card"><h2>Komposisi jabatan per kelompok PT</h2><div class="cs">Porsi Profesor di PTN jauh di atas PTS</div><div class="legend" id="jableg"></div><div id="keljab"></div></div>
+  </div>
+</section>
+<section class="page" id="p3">
+  <div class="grid kpis" id="k3"></div>
+  <div class="grid half">
+    <div class="card"><h2>Piramida usia dosen</h2><div class="cs">Laki-laki di kiri, perempuan di kanan</div><div class="legend"><span><i class="sw" style="background:var(--blue)"></i>Laki-laki</span><span><i class="sw" style="background:var(--orange)"></i>Perempuan</span></div><div id="pyr"></div></div>
+    <div class="card"><h2>Leaky pipeline: gender per jabatan</h2><div class="cs">Porsi perempuan menyusut di jenjang tertinggi</div><div class="legend"><span><i class="sw" style="background:var(--blue)"></i>Laki-laki</span><span><i class="sw" style="background:var(--orange)"></i>Perempuan</span></div><div id="leak"></div></div>
+  </div>
+  <div class="grid half" style="margin-top:16px">
+    <div class="card"><h2>% dosen perempuan per bidang ilmu</h2><div class="cs">Garis tengah = 50%. Titik kanan = didominasi perempuan.</div><div id="dot"></div></div>
+    <div class="card"><h2>Temuan utama</h2><div class="cs">Dihitung dari data yang sedang difilter</div><ul class="insights" id="ins"></ul></div>
+  </div>
+</section>
+</main>
+<footer>Sumber: dataset dosen (Dosen.xlsx), posisi 2025. Jumlah dosen = SUM(jumlah_dosen). “Kurang” = prodi dengan &lt; 5 dosen tetap. Data tidak memuat jumlah mahasiswa, jadi ini bukan rasio dosen:mahasiswa. Batas provinsi: peta-indonesia-geojson (34 provinsi).</footer>
+<div id="tip" role="tooltip"></div>
+<script>
+const KEL=[["ALL","Semua"],["PTN","PTN"],["PTS","PTS"],["PTA","PTA"],["PTK","PTK"]];
+const JAB=["Tanpa Jabatan","Asisten Ahli","Lektor","Lektor Kepala","Profesor"];
+const USIA=["<=25","26-35","36-45","46-55","56-65",">65"];
+const JABCOL=["#C3C9D2","#9cc3ef","#257de0","#6a4ce2","#16325C"];
+const SEQ=["#FDEBDD","#F6B48F","#E57A45","#B4431A"];
+let DATA,GEO,cur="ALL";
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString("id-ID");
+const pct=(x,d=1)=>(x*100).toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d})+"%";
+const tip=$("#tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.style.display="none"}
+function bindTips(root){root.querySelectorAll("[data-tip]").forEach(el=>{el.addEventListener("mousemove",e=>showTip(e,el.dataset.tip));el.addEventListener("mouseleave",hideTip)})}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function seq(t){t=Math.max(0,Math.min(1,t));const i=Math.min(2,Math.floor(t*3)),f=t*3-i;const a=SEQ[i],b=SEQ[i+1];const h=c=>[1,3,5].map(k=>parseInt(c.substr(k,2),16));const A=h(a),B=h(b);return"rgb("+A.map((v,j)=>Math.round(v+(B[j]-v)*f)).join(",")+")"}
+function kpis(id,items){$(id).innerHTML=items.map(([l,v,n])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${n?`<div class="n">${n}</div>`:""}</div>`).join("")}
+
+function map(o){
+  const by=Object.fromEntries(o.prov.map(p=>[p.p,p]));const mx=Math.max(...o.prov.map(p=>p.pct),0.01);
+  let s=`<svg viewBox="0 0 1000 380" role="img" aria-label="Peta provinsi">`;
+  for(const [nm,g] of Object.entries(GEO)){const p=by[nm];const fill=p?seq(p.pct/mx):"#EEF0F3";
+    const t=p?`<b>${esc(nm)}</b>${pct(p.pct)} prodi kurang dosen<br>${fmt(p.kurang)} dari ${fmt(p.prodi)} prodi<br>${fmt(p.dosen)} dosen`:`<b>${esc(nm)}</b>Tidak ada data`;
+    s+=`<path d="${g.d}" fill="${fill}" stroke="#fff" stroke-width="0.8" class="hit" data-tip="${esc(t)}"/>`}
+  const top=[...o.prov].sort((a,b)=>b.pct-a.pct).slice(0,4);
+  for(const p of top){const c=GEO[p.p]?.c;if(c)s+=`<text x="${c[0]}" y="${c[1]}" text-anchor="middle" class="lbl" style="font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px">${esc(p.p)} ${pct(p.pct,0)}</text>`}
+  $("#map").innerHTML=s+"</svg>";bindTips($("#map"));
+  $("#mapleg").innerHTML=`<span>0%</span><span style="display:inline-block;width:160px;height:10px;border-radius:3px;background:linear-gradient(90deg,${SEQ.join(",")})"></span><span>${pct(mx,0)}</span>`;
+}
+function bubble(o){
+  const W=520,H=320,m={l:40,r:16,t:10,b:30};const P=o.prov;
+  const xm=Math.ceil(Math.max(...P.map(p=>p.avg))+1),ym=Math.max(...P.map(p=>p.pct))*1.1,rm=Math.max(...P.map(p=>p.prodi));
+  const X=v=>m.l+(v/xm)*(W-m.l-m.r),Y=v=>H-m.b-(v/ym)*(H-m.t-m.b),R=v=>3+Math.sqrt(v/rm)*20;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagram gelembung provinsi"><g class="axis">`;
+  for(let i=0;i<=4;i++){const v=ym*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${pct(v,0)}</text>`}
+  for(let v=0;v<=xm;v+=2)s+=`<text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${v}</text>`;
+  s+=`<text x="${W-m.r}" y="${H-2}" text-anchor="end">rata-rata dosen tetap per prodi →</text></g>`;
+  for(const p of [...P].sort((a,b)=>b.prodi-a.prodi)){s+=`<circle cx="${X(p.avg)}" cy="${Y(p.pct)}" r="${R(p.prodi)}" fill="${seq(p.pct/ym)}" stroke="#fff" stroke-width="2" class="hit" data-tip="${esc(`<b>${p.p}</b>${pct(p.pct)} prodi kurang<br>Rata-rata ${p.avg.toFixed(1)} dosen tetap/prodi<br>${fmt(p.prodi)} prodi`)}"/>`}
+  for(const p of [...P].sort((a,b)=>b.pct-a.pct).slice(0,5))s+=`<text x="${X(p.avg)+R(p.prodi)+3}" y="${Y(p.pct)+4}" class="lbl">${esc(p.p)}</text>`;
+  $("#bubble").innerHTML=s+"</svg>";bindTips($("#bubble"));
+}
+function lollipop(id,rows){
+  const W=520,rh=24,m={l:110,r:50},H=rows.length*rh+8,mx=Math.max(...rows.map(r=>r.pct),0.01);
+  const X=v=>m.l+(v/mx)*(W-m.l-m.r);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  rows.forEach((r,i)=>{const y=i*rh+rh/2+4;s+=`<g class="hit" data-tip="${esc(`<b>${r.k}</b>${pct(r.pct)} prodi kurang dosen<br>${fmt(r.n)} prodi`)}"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" class="axis" style="fill:var(--txt2);font-size:12px">${esc(r.k)}</text><line x1="${m.l}" x2="${X(r.pct)}" y1="${y}" y2="${y}" stroke="${seq(r.pct/mx)}" stroke-width="2"/><circle cx="${X(r.pct)}" cy="${y}" r="5.5" fill="${seq(r.pct/mx)}" stroke="#fff" stroke-width="1.5"/><text x="${X(r.pct)+10}" y="${y+4}" class="lbl">${pct(r.pct)}</text></g>`});
+  $(id).innerHTML=s+"</svg>";bindTips($(id));
+}
+function stack100(id,rows,keys,cols,labelW=130){
+  const W=520,rh=26,m={l:labelW,r:8},H=rows.length*rh+4;const w=W-m.l-m.r;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  rows.forEach(([name,obj],i)=>{const tot=keys.reduce((a,k)=>a+(obj[k]||0),0);if(!tot)return;let x=m.l;const y=i*rh+3;
+    s+=`<text x="${m.l-8}" y="${y+15}" text-anchor="end" style="fill:var(--txt2);font-size:12px">${esc(name)}</text>`;
+    keys.forEach((k,j)=>{const v=(obj[k]||0)/tot,bw=v*w;if(bw<=0)return;
+      s+=`<rect x="${x}" y="${y}" width="${Math.max(0,bw-2)}" height="${rh-6}" rx="3" fill="${cols[j]}" class="hit" data-tip="${esc(`<b>${name}</b>${k}: ${pct(v)}<br>${fmt(obj[k]||0)} dosen`)}"/>`;
+      if(bw>44)s+=`<text x="${x+bw/2}" y="${y+14}" text-anchor="middle" class="${cols[j]==='#C3C9D2'||cols[j]==='#9cc3ef'?'lbl':'lbl-w'}" style="pointer-events:none">${pct(v,0)}</text>`;x+=bw});
+  });
+  $(id).innerHTML=s+"</svg>";bindTips($(id));
+}
+function heat(o){
+  const t=o.usia_jabatan;const cw=86,rh=34,l=70,top=26;const W=l+cw*JAB.length,H=top+rh*USIA.length;
+  const mx=Math.max(...USIA.flatMap(u=>JAB.map(j=>(t[u]||{})[j]||0)));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  JAB.forEach((j,c)=>s+=`<text x="${l+c*cw+cw/2}" y="16" text-anchor="middle" style="fill:var(--txt2);font-size:11px">${j}</text>`);
+  USIA.forEach((u,r)=>{s+=`<text x="${l-8}" y="${top+r*rh+21}" text-anchor="end" style="fill:var(--txt2);font-size:12px">${esc(u)}</text>`;
+    JAB.forEach((j,c)=>{const v=(t[u]||{})[j]||0,f=v/mx;const col=`rgba(37,125,224,${0.06+f*0.9})`;
+      s+=`<rect x="${l+c*cw+1}" y="${top+r*rh+1}" width="${cw-2}" height="${rh-2}" rx="4" fill="${col}" class="hit" data-tip="${esc(`<b>Usia ${u} · ${j}</b>${fmt(v)} dosen`)}"/><text x="${l+c*cw+cw/2}" y="${top+r*rh+21}" text-anchor="middle" style="pointer-events:none;font-size:11px;fill:${f>0.55?'#fff':'var(--txt)'}">${v?fmt(v):"–"}</text>`})});
+  $("#heat").innerHTML=s+"</svg>";bindTips($("#heat"));
+}
+function gate(o){
+  const rows=[...JAB.map(j=>["Jabatan: "+j,o.jabatan_sert[j]]),...USIA.map(u=>["Usia "+u,o.usia_sert[u]])].filter(r=>r[1]).map(([k,v])=>{const s=v.Sertifikasi||0,b=v["Belum Sertifikasi"]||0;return{k,pct:s/(s+b),n:s+b}});
+  const W=520,rh=22,m={l:150,r:50},H=rows.length*rh+16;const X=v=>m.l+v*(W-m.l-m.r);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  rows.forEach((r,i)=>{const y=i*rh+(i>=JAB.length?18:6);s+=`<g class="hit" data-tip="${esc(`<b>${r.k}</b>${pct(r.pct)} tersertifikasi<br>${fmt(r.n)} dosen`)}"><text x="${m.l-8}" y="${y+12}" text-anchor="end" style="fill:var(--txt2);font-size:12px">${esc(r.k)}</text><rect x="${m.l}" y="${y+2}" width="${W-m.l-m.r}" height="14" rx="4" fill="#EEF0F3"/><rect x="${m.l}" y="${y+2}" width="${Math.max(2,X(r.pct)-m.l)}" height="14" rx="4" fill="var(--aqua)"/><text x="${X(r.pct)+6}" y="${y+13}" class="lbl">${pct(r.pct,0)}</text></g>`});
+  $("#gate").innerHTML=s+"</svg>";bindTips($("#gate"));
+}
+function pyramid(o){
+  const t=o.usia_gender;const rows=[...USIA].reverse();const W=520,rh=34,c=W/2,H=rows.length*rh+20;
+  const mx=Math.max(...rows.flatMap(u=>[(t[u]||{})["Laki-laki"]||0,(t[u]||{}).Perempuan||0]));const s0=(c-50)/mx;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  rows.forEach((u,i)=>{const L=(t[u]||{})["Laki-laki"]||0,P=(t[u]||{}).Perempuan||0,y=i*rh+4;
+    s+=`<rect x="${c-28-L*s0}" y="${y}" width="${L*s0}" height="${rh-8}" rx="3" fill="var(--blue)" class="hit" data-tip="${esc(`<b>Usia ${u}</b>Laki-laki: ${fmt(L)}`)}"/><rect x="${c+28}" y="${y}" width="${P*s0}" height="${rh-8}" rx="3" fill="var(--orange)" class="hit" data-tip="${esc(`<b>Usia ${u}</b>Perempuan: ${fmt(P)}`)}"/><text x="${c}" y="${y+17}" text-anchor="middle" style="fill:var(--txt2);font-size:12px">${esc(u)}</text>`;
+    if(L*s0>40)s+=`<text x="${c-34}" y="${y+17}" text-anchor="end" class="lbl-w">${fmt(L)}</text>`;if(P*s0>40)s+=`<text x="${c+34}" y="${y+17}" class="lbl-w">${fmt(P)}</text>`});
+  $("#pyr").innerHTML=s+"</svg>";bindTips($("#pyr"));
+}
+function dots(o){
+  const t=o.bidang_gender;const rows=Object.entries(t).map(([k,v])=>({k,p:v.Perempuan/(v.Perempuan+v["Laki-laki"]),n:v.Perempuan+v["Laki-laki"]})).sort((a,b)=>b.p-a.p);
+  const W=520,rh=26,m={l:100,r:40},H=rows.length*rh+24;const X=v=>m.l+((v-0.2)/0.6)*(W-m.l-m.r);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><g class="axis">`;[0.2,0.35,0.5,0.65,0.8].forEach(v=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H-20}" ${v===0.5?'style="stroke:#9AA1AB;stroke-dasharray:3 3"':''}/><text x="${X(v)}" y="${H-4}" text-anchor="middle">${pct(v,0)}</text>`);s+="</g>";
+  rows.forEach((r,i)=>{const y=i*rh+14;const col=r.p>=0.5?"var(--orange)":"var(--blue)";s+=`<g class="hit" data-tip="${esc(`<b>${r.k}</b>${pct(r.p)} perempuan<br>${fmt(r.n)} dosen`)}"><text x="${m.l-8}" y="${y+4}" text-anchor="end" style="fill:var(--txt2);font-size:12px">${esc(r.k)}</text><line x1="${X(0.5)}" x2="${X(r.p)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><circle cx="${X(r.p)}" cy="${y}" r="6" fill="${col}" stroke="#fff" stroke-width="1.5"/><text x="${X(r.p)+(r.p>=0.5?10:-10)}" y="${y+4}" text-anchor="${r.p>=0.5?'start':'end'}" class="lbl">${pct(r.p,0)}</text></g>`});
+  $("#dot").innerHTML=s+"</svg>";bindTips($("#dot"));
+}
+function insights(o){
+  const js=o.jabatan_gender,share=j=>js[j]?js[j].Perempuan/(js[j].Perempuan+js[j]["Laki-laki"]):0;
+  const ps=o.pegawai_sert,sr=k=>ps[k]?ps[k].Sertifikasi/((ps[k].Sertifikasi||0)+(ps[k]["Belum Sertifikasi"]||0)):null;
+  const top=[...o.prov].sort((a,b)=>b.pct-a.pct)[0];const sp=o.jenjang.find(j=>j.k==="Sp-2")||o.jenjang[0];
+  const ua=o.usia_jabatan[">65"]||{},ut=Object.values(ua).reduce((a,b)=>a+b,0);
+  const li=[`Porsi perempuan ${pct(share("Lektor"),0)} di jenjang Lektor, tapi hanya ${pct(share("Profesor"),0)} di jenjang Profesor.`,
+    sr("PNS")!=null&&sr("NON ASN")!=null?`Dosen PNS ${pct(sr("PNS"),0)} tersertifikasi, dosen NON ASN baru ${pct(sr("NON ASN"),0)}.`:null,
+    `Provinsi paling kritis: ${top.p} (${pct(top.pct)} prodi punya &lt; 5 dosen tetap).`,
+    `Jenjang paling kritis: ${sp.k} (${pct(sp.pct,0)} prodi kurang dosen tetap).`,
+    ut?`${pct((ua.Profesor||0)/ut,0)} dosen berusia di atas 65 tahun adalah Profesor: tantangan regenerasi guru besar.`:null];
+  $("#ins").innerHTML=li.filter(Boolean).map(x=>`<li>${x}</li>`).join("");
+}
+function render(){
+  const o=DATA[cur],k=o.kpi;
+  kpis("#k1",[["Total dosen",fmt(k.total)],["Jumlah prodi",fmt(k.prodi)],["Prodi < 5 dosen tetap",fmt(k.kurang)],["% prodi kurang dosen",pct(k.pct_kurang)],["Median dosen tetap/prodi",fmt(k.median_tetap)]]);
+  kpis("#k2",[["Total dosen",fmt(k.total)],["% tersertifikasi",pct(k.sert)],["% bergelar S3/Sp-2",pct(k.s3)],["% Profesor",pct(k.prof)],["% dosen NON ASN",pct(k.nonasn)]]);
+  kpis("#k3",[["Total dosen",fmt(k.total)],["% perempuan",pct(k.perempuan)],["% Profesor",pct(k.prof)]]);
+  map(o);bubble(o);lollipop("#jenjang",o.jenjang);lollipop("#bidang",o.bidang);
+  const peg=Object.entries(o.pegawai_sert).filter(([,v])=>(v.Sertifikasi||0)+(v["Belum Sertifikasi"]||0)>=150).sort((a,b)=>((b[1].Sertifikasi||0)+(b[1]["Belum Sertifikasi"]||0))-((a[1].Sertifikasi||0)+(a[1]["Belum Sertifikasi"]||0)));
+  stack100("#peg",peg,["Sertifikasi","Belum Sertifikasi"],["#00b894","#C3C9D2"],150);
+  heat(o);gate(o);
+  $("#jableg").innerHTML=JAB.map((j,i)=>`<span><i class="sw" style="background:${JABCOL[i]}"></i>${j}</span>`).join("");
+  stack100("#keljab",["PTN","PTS","PTA","PTK"].filter(x=>o.kel_jabatan[x]).map(x=>[x,o.kel_jabatan[x]]),JAB,JABCOL,50);
+  pyramid(o);stack100("#leak",JAB.filter(j=>o.jabatan_gender[j]).map(j=>[j,o.jabatan_gender[j]]),["Laki-laki","Perempuan"],["#257de0","#f47230"],110);
+  dots(o);insights(o);
+}
+$("#kel").innerHTML=KEL.map(([k,l])=>`<button aria-pressed="${k==="ALL"}" data-k="${k}">${l}</button>`).join("");
+$("#kel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;document.querySelectorAll("#kel button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))}));
+function openTab(id){const b=document.querySelector(`nav.tabs button[data-p="${id}"]`);if(b)b.click()}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>history.replaceState(null,"","#"+b.dataset.p)));
+if(location.hash)openTab(location.hash.slice(1));
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("geo.json").then(r=>r.json())]).then(([d,g])=>{DATA=d;GEO=g;render()});
+</script>
+</body>
+</html>
