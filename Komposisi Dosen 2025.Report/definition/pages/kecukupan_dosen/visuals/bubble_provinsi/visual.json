@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bubble_provinsi",
+  "position": {
+    "x": 736,
+    "y": 192,
+    "z": 5000,
+    "height": 276,
+    "width": 520,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "provinsi"
+                }
+              },
+              "queryRef": "Prodi.provinsi",
+              "nativeQueryRef": "provinsi",
+              "active": true,
+              "displayName": "Provinsi"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "Jumlah Prodi"
+                }
+              },
+              "queryRef": "Prodi.Jumlah Prodi",
+              "nativeQueryRef": "Jumlah Prodi"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "Rata-rata Dosen Tetap per Prodi"
+                }
+              },
+              "queryRef": "Prodi.Rata-rata Dosen Tetap per Prodi",
+              "nativeQueryRef": "Rata-rata Dosen Tetap per Prodi",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "% Prodi Kurang Dosen"
+                }
+              },
+              "queryRef": "Prodi.% Prodi Kurang Dosen",
+              "nativeQueryRef": "% Prodi Kurang Dosen"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#f47230'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Provinsi: rata-rata dosen tetap vs % prodi kurang'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ukuran gelembung = jumlah prodi'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

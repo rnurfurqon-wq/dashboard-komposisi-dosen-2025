@@ -1,0 +1,764 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"FolderData\",\"Prodi\",\"Dosen\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "cultures": [
+      {
+        "name": "en-US",
+        "linguisticMetadata": {
+          "content": {
+            "Entities": {
+              "dosen.bergelar_s3": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Dosen",
+                    "ConceptualProperty": "% Bergelar S3"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "% bergelar S3/Sp-2": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "dosen.jabatan_akademik": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Dosen",
+                    "ConceptualProperty": "jabatan_akademik"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Jabatan": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "dosen.jenis_kelamin": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Dosen",
+                    "ConceptualProperty": "jenis_kelamin"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Jenis kelamin": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "dosen.kelompok_usia": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Dosen",
+                    "ConceptualProperty": "kelompok_usia"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Kelompok usia": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "dosen.nm_stat_pegawai": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Dosen",
+                    "ConceptualProperty": "nm_stat_pegawai"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Status pegawai": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "dosen.non_asn": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Dosen",
+                    "ConceptualProperty": "% Non ASN"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "% dosen NON ASN": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "dosen.status_sertifikasi": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Dosen",
+                    "ConceptualProperty": "status_sertifikasi"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Sertifikasi": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "prodi.bidang_ilmu": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Prodi",
+                    "ConceptualProperty": "bidang_ilmu"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Bidang ilmu": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "prodi.jenjang_prodi": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Prodi",
+                    "ConceptualProperty": "jenjang_prodi"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Jenjang prodi": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "prodi.kelompok": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Prodi",
+                    "ConceptualProperty": "kelompok"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Kelompok PT": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "prodi.median_dosen_tetap_per_prodi": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Prodi",
+                    "ConceptualProperty": "Median Dosen Tetap per Prodi"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Median dosen tetap / prodi": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "prodi.prodi_kurang_dosen": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Prodi",
+                    "ConceptualProperty": "Prodi Kurang Dosen"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Prodi < 5 dosen tetap": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "prodi.prodi_kurang_dosen1": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Prodi",
+                    "ConceptualProperty": "% Prodi Kurang Dosen"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "% prodi kurang dosen": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "prodi.provinsi": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Prodi",
+                    "ConceptualProperty": "provinsi"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Provinsi": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              }
+            },
+            "Language": "en-US",
+            "Version": "2.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "FolderData",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\Users\\DELL\\Downloads\\Data Visualization Dosen di Indonesia\\Dashboard Dosen\\data\\\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "0642571d-c1ad-47a6-a45f-4633ddc7431b"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Dosen_Prodi",
+        "fromColumn": "prodi_key",
+        "fromTable": "Dosen",
+        "toColumn": "prodi_key",
+        "toTable": "Prodi"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Dosen",
+        "columns": [
+          {
+            "name": "prodi_key",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "8970a528-7af5-4d14-b757-c9a9b35773ce",
+            "sourceColumn": "prodi_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jenjang_pendidikan_dosen",
+            "dataType": "string",
+            "lineageTag": "29dceb35-4b94-403f-9220-5c7e1174e126",
+            "sourceColumn": "jenjang_pendidikan_dosen",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pendidikan_s3",
+            "dataType": "string",
+            "lineageTag": "a48a50df-f414-45c3-b392-c1b95666e2e2",
+            "sourceColumn": "pendidikan_s3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jenis_kelamin",
+            "dataType": "string",
+            "lineageTag": "95186f02-3f0a-4d5b-b139-75792542858e",
+            "sourceColumn": "jenis_kelamin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jabatan_akademik",
+            "dataType": "string",
+            "lineageTag": "09c81046-db17-4e1a-a549-e33818ffcae3",
+            "sortByColumn": "jabatan_urut",
+            "sourceColumn": "jabatan_akademik",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jabatan_urut",
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "1c20ff30-fc01-46c4-ac70-cce15ba8232f",
+            "sourceColumn": "jabatan_urut",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nm_stat_pegawai",
+            "dataType": "string",
+            "lineageTag": "9d6f9d01-1dda-46f0-aa93-1096de7da683",
+            "sourceColumn": "nm_stat_pegawai",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nm_stat_aktif",
+            "dataType": "string",
+            "lineageTag": "e693c62c-1c4f-4a74-a197-afbd71edc925",
+            "sourceColumn": "nm_stat_aktif",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nm_ikatan_kerja",
+            "dataType": "string",
+            "lineageTag": "6e3e5ec4-22a8-4a4c-9171-59a4530dfa37",
+            "sourceColumn": "nm_ikatan_kerja",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kelompok_dosen",
+            "dataType": "string",
+            "lineageTag": "311adc10-0e36-4ba2-8c30-bd821b1cc4f5",
+            "sourceColumn": "kelompok_dosen",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "usia",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "65338922-4c26-48af-8469-dd6049c645f1",
+            "sourceColumn": "usia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kelompok_usia",
+            "dataType": "string",
+            "lineageTag": "1a1de385-9515-4c73-b8d2-767bf1c87a1a",
+            "sortByColumn": "usia_urut",
+            "sourceColumn": "kelompok_usia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "usia_urut",
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "6f18d054-c257-4ea6-b67b-ca8a2d8649c9",
+            "sourceColumn": "usia_urut",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status_sertifikasi",
+            "dataType": "string",
+            "lineageTag": "dabe2501-c476-470c-ba06-5ff84e98f7f0",
+            "sourceColumn": "status_sertifikasi",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jumlah_dosen",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "fe53f465-6bfb-4725-b754-4acd31b62751",
+            "sourceColumn": "jumlah_dosen",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "f2456fe8-f934-4307-8c31-98175df91578",
+        "measures": [
+          {
+            "name": "Total Dosen",
+            "expression": "SUM(Dosen[jumlah_dosen])",
+            "formatString": "#,0",
+            "lineageTag": "1111c589-30cd-4e8c-89b1-c7550ebf95e1"
+          },
+          {
+            "name": "Dosen Tetap",
+            "expression": "CALCULATE([Total Dosen], Dosen[kelompok_dosen] = \"Tetap\")",
+            "formatString": "#,0",
+            "lineageTag": "ee9326ed-4193-486c-8e86-fad9d973607a"
+          },
+          {
+            "name": "% Tersertifikasi",
+            "expression": "DIVIDE(CALCULATE([Total Dosen], Dosen[status_sertifikasi] = \"Sertifikasi\"), [Total Dosen])",
+            "formatString": "0.0%",
+            "lineageTag": "777f3ff6-9cc3-48cc-8fa8-f87224a057ad"
+          },
+          {
+            "name": "% Bergelar S3",
+            "expression": "DIVIDE(CALCULATE([Total Dosen], Dosen[pendidikan_s3] = \"S3/Sp-2\"), [Total Dosen])",
+            "formatString": "0.0%",
+            "lineageTag": "516ba9e3-6526-423f-bf81-49afa31f5022"
+          },
+          {
+            "name": "% Profesor",
+            "expression": "DIVIDE(CALCULATE([Total Dosen], Dosen[jabatan_akademik] = \"Profesor\"), [Total Dosen])",
+            "formatString": "0.0%",
+            "lineageTag": "bf435a71-6a83-46ad-b877-4287789dd652"
+          },
+          {
+            "name": "% Perempuan",
+            "expression": "DIVIDE(CALCULATE([Total Dosen], Dosen[jenis_kelamin] = \"Perempuan\"), [Total Dosen])",
+            "formatString": "0.0%",
+            "lineageTag": "e03f950f-aacf-44f2-9d45-e67ab91a350e"
+          },
+          {
+            "name": "% Non ASN",
+            "expression": "DIVIDE(CALCULATE([Total Dosen], Dosen[nm_stat_pegawai] = \"NON ASN\"), [Total Dosen])",
+            "formatString": "0.0%",
+            "lineageTag": "ff5c7ca1-6d45-4fbb-ba63-912ac2b2397c"
+          },
+          {
+            "name": "Laki-laki",
+            "expression": "-CALCULATE([Total Dosen], Dosen[jenis_kelamin] = \"Laki-laki\")",
+            "formatString": "#,0;#,0;0",
+            "lineageTag": "f2d4dbd5-0e6d-4f4e-97e1-39ae58fda8a2"
+          },
+          {
+            "name": "Perempuan",
+            "expression": "CALCULATE([Total Dosen], Dosen[jenis_kelamin] = \"Perempuan\")",
+            "formatString": "#,0",
+            "lineageTag": "3ce8b97d-9bc9-420d-b09d-0898fdae6316"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dosen",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(FolderData & \"Dosen_clean.csv\"), [Delimiter=\",\", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"prodi_key\", type text}, {\"jenjang_pendidikan_dosen\", type text}, {\"pendidikan_s3\", type text}, {\"jenis_kelamin\", type text}, {\"jabatan_akademik\", type text}, {\"jabatan_urut\", Int64.Type}, {\"nm_stat_pegawai\", type text}, {\"nm_stat_aktif\", type text}, {\"nm_ikatan_kerja\", type text}, {\"kelompok_dosen\", type text}, {\"usia\", Int64.Type}, {\"kelompok_usia\", type text}, {\"usia_urut\", Int64.Type}, {\"status_sertifikasi\", type text}, {\"jumlah_dosen\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Prodi",
+        "columns": [
+          {
+            "name": "prodi_key",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "d123469f-eb32-4a10-8b26-0977bab0370a",
+            "sourceColumn": "prodi_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kode_pt",
+            "dataType": "string",
+            "lineageTag": "92cd058f-2b28-4ea2-a36c-d32fd1a3c996",
+            "sourceColumn": "kode_pt",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nama_pt",
+            "dataType": "string",
+            "lineageTag": "c784e4a2-4c93-41aa-9a58-0433a1501b7f",
+            "sourceColumn": "nama_pt",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kelompok_pt",
+            "dataType": "string",
+            "lineageTag": "c23a90ae-9c05-4a06-bb93-8b2ae6c11839",
+            "sourceColumn": "kelompok_pt",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kelompok",
+            "dataType": "string",
+            "lineageTag": "a1e5f6d1-6f80-4753-b490-03e5c1e5761c",
+            "sourceColumn": "kelompok",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lembaga",
+            "dataType": "string",
+            "lineageTag": "fdceeb7a-cf4b-4cbb-b30b-14c2dd8c5195",
+            "sourceColumn": "lembaga",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "bentuk_pendidikan",
+            "dataType": "string",
+            "lineageTag": "8d091663-5639-40fc-bfb2-4a73390f649d",
+            "sourceColumn": "bentuk_pendidikan",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "provinsi",
+            "dataCategory": "StateOrProvince",
+            "dataType": "string",
+            "lineageTag": "57d7ec43-e144-45c6-9964-ca04e799822d",
+            "sourceColumn": "provinsi",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lokasi_peta",
+            "dataCategory": "StateOrProvince",
+            "dataType": "string",
+            "lineageTag": "7bb1be26-44c9-4462-bf9c-eaf41f3117a9",
+            "sourceColumn": "lokasi_peta",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kabupaten",
+            "dataCategory": "County",
+            "dataType": "string",
+            "lineageTag": "7757cb26-5220-471a-b4b3-9247ff797b48",
+            "sourceColumn": "kabupaten",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kode_prodi",
+            "dataType": "string",
+            "lineageTag": "99458de0-57e6-4d94-930f-26e849a8f784",
+            "sourceColumn": "kode_prodi",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nama_prodi",
+            "dataType": "string",
+            "lineageTag": "869e564b-1ab6-41f6-a09a-27b52c4776b4",
+            "sourceColumn": "nama_prodi",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jenjang_prodi",
+            "dataType": "string",
+            "lineageTag": "a722c011-36d2-4e3d-abf2-16e62b50d48e",
+            "sourceColumn": "jenjang_prodi",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "bidang_ilmu",
+            "dataType": "string",
+            "lineageTag": "6c2e1451-1dee-4150-88ba-87dcb2234207",
+            "sourceColumn": "bidang_ilmu",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dosen_total",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "8170fb60-e348-4ce2-90f8-06dfe39db329",
+            "sourceColumn": "dosen_total",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "dosen_tetap",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "ed98beb2-97f8-4f70-84b3-2763c5f04cf7",
+            "sourceColumn": "dosen_tetap",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "status_kecukupan",
+            "dataType": "string",
+            "lineageTag": "9983fc8e-e39d-4144-b12a-6c64df19518f",
+            "sourceColumn": "status_kecukupan",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lon_provinsi",
+            "dataType": "double",
+            "expression": "SWITCH(Prodi[provinsi], \"Aceh\", 96.75, \"Sumatera Utara\", 99.05, \"Sumatera Barat\", 100.47, \"Riau\", 101.8, \"Kepulauan Riau\", 104.5, \"Jambi\", 103.1, \"Sumatera Selatan\", 104.17, \"Kepulauan Bangka Belitung\", 106.44, \"Bengkulu\", 102.26, \"Lampung\", 105.1, \"DKI Jakarta\", 106.85, \"Banten\", 106.0, \"Jawa Barat\", 107.6, \"Jawa Tengah\", 110.2, \"DI Yogyakarta\", 110.4, \"Jawa Timur\", 112.6, \"Bali\", 115.2, \"Nusa Tenggara Barat\", 117.4, \"Nusa Tenggara Timur\", 121.1, \"Kalimantan Barat\", 111.5, \"Kalimantan Tengah\", 113.4, \"Kalimantan Selatan\", 115.3, \"Kalimantan Timur\", 116.4, \"Kalimantan Utara\", 116.0, \"Sulawesi Utara\", 124.8, \"Gorontalo\", 122.6, \"Sulawesi Tengah\", 121.4, \"Sulawesi Barat\", 119.3, \"Sulawesi Selatan\", 120.0, \"Sulawesi Tenggara\", 122.2, \"Maluku\", 129.5, \"Maluku Utara\", 127.8, \"Papua Barat\", 133.0, \"Papua\", 138.0, BLANK())",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "lineageTag": "da155720-a996-40bb-8f55-a0cd5e482759",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "lat_provinsi",
+            "dataType": "double",
+            "expression": "SWITCH(Prodi[provinsi], \"Aceh\", 4.37, \"Sumatera Utara\", 2.19, \"Sumatera Barat\", -0.74, \"Riau\", 0.29, \"Kepulauan Riau\", 1.0, \"Jambi\", -1.6, \"Sumatera Selatan\", -3.32, \"Kepulauan Bangka Belitung\", -2.5, \"Bengkulu\", -3.79, \"Lampung\", -4.9, \"DKI Jakarta\", -6.2, \"Banten\", -6.5, \"Jawa Barat\", -6.95, \"Jawa Tengah\", -7.15, \"DI Yogyakarta\", -7.9, \"Jawa Timur\", -7.6, \"Bali\", -8.4, \"Nusa Tenggara Barat\", -8.65, \"Nusa Tenggara Timur\", -8.65, \"Kalimantan Barat\", -0.3, \"Kalimantan Tengah\", -1.7, \"Kalimantan Selatan\", -3.1, \"Kalimantan Timur\", 0.5, \"Kalimantan Utara\", 3.0, \"Sulawesi Utara\", 1.2, \"Gorontalo\", 0.7, \"Sulawesi Tengah\", -1.4, \"Sulawesi Barat\", -2.5, \"Sulawesi Selatan\", -3.7, \"Sulawesi Tenggara\", -4.1, \"Maluku\", -3.2, \"Maluku Utara\", 1.6, \"Papua Barat\", -1.3, \"Papua\", -4.3, BLANK())",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "lineageTag": "8233cce0-3e43-48ed-ab94-85f89f196fc5",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "8358a2f3-5f7f-4a4b-9a60-acaeb557691d",
+        "measures": [
+          {
+            "name": "Jumlah Prodi",
+            "expression": "COUNTROWS(Prodi)",
+            "formatString": "#,0",
+            "lineageTag": "39010df6-7321-4f89-9ad3-7bc77e1d5bd0"
+          },
+          {
+            "name": "Prodi Kurang Dosen",
+            "expression": "CALCULATE(COUNTROWS(Prodi), Prodi[dosen_tetap] < 5) + 0",
+            "formatString": "#,0",
+            "lineageTag": "a6dc5332-72a6-4a6b-8034-67e4f78316e6"
+          },
+          {
+            "name": "% Prodi Kurang Dosen",
+            "expression": "DIVIDE([Prodi Kurang Dosen], [Jumlah Prodi])",
+            "formatString": "0.0%",
+            "lineageTag": "dad2523b-0a30-4fa4-b374-3b495f4d3baa"
+          },
+          {
+            "name": "Rata-rata Dosen Tetap per Prodi",
+            "expression": "AVERAGE(Prodi[dosen_tetap])",
+            "formatString": "0.0",
+            "lineageTag": "b2a6724f-0376-476a-9d0e-dfc3693c896c"
+          },
+          {
+            "name": "Median Dosen Tetap per Prodi",
+            "expression": "MEDIAN(Prodi[dosen_tetap])",
+            "formatString": "0",
+            "lineageTag": "ea0b31cd-4d1c-447c-a43e-24880d424ca9"
+          },
+          {
+            "name": "Bujur",
+            "expression": "AVERAGE(Prodi[lon_provinsi])",
+            "formatString": "0.0",
+            "lineageTag": "40c72c3f-12c5-4e5b-9b7c-11e9661ae194"
+          },
+          {
+            "name": "Lintang",
+            "expression": "AVERAGE(Prodi[lat_provinsi])",
+            "formatString": "0.0",
+            "lineageTag": "0ed15b74-8abb-4d41-808c-92606b96b31e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Prodi",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(FolderData & \"Prodi.csv\"), [Delimiter=\",\", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"prodi_key\", type text}, {\"kode_pt\", type text}, {\"nama_pt\", type text}, {\"kelompok_pt\", type text}, {\"kelompok\", type text}, {\"lembaga\", type text}, {\"bentuk_pendidikan\", type text}, {\"provinsi\", type text}, {\"lokasi_peta\", type text}, {\"kabupaten\", type text}, {\"kode_prodi\", type text}, {\"nama_prodi\", type text}, {\"jenjang_prodi\", type text}, {\"bidang_ilmu\", type text}, {\"dosen_total\", Int64.Type}, {\"dosen_tetap\", Int64.Type}, {\"status_kecukupan\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

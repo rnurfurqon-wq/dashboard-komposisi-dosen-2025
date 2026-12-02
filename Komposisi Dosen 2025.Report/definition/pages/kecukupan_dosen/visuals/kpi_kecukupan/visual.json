@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "kpi_kecukupan",
+  "position": {
+    "x": 24,
+    "y": 92,
+    "z": 3000,
+    "height": 88,
+    "width": 1232,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "Total Dosen"
+                }
+              },
+              "queryRef": "Dosen.Total Dosen",
+              "nativeQueryRef": "Total Dosen"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "Jumlah Prodi"
+                }
+              },
+              "queryRef": "Prodi.Jumlah Prodi",
+              "nativeQueryRef": "Jumlah Prodi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "Prodi Kurang Dosen"
+                }
+              },
+              "queryRef": "Prodi.Prodi Kurang Dosen",
+              "nativeQueryRef": "Prodi Kurang Dosen",
+              "displayName": "Prodi < 5 dosen tetap"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "% Prodi Kurang Dosen"
+                }
+              },
+              "queryRef": "Prodi.% Prodi Kurang Dosen",
+              "nativeQueryRef": "% Prodi Kurang Dosen",
+              "displayName": "% prodi kurang dosen"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "Median Dosen Tetap per Prodi"
+                }
+              },
+              "queryRef": "Prodi.Median Dosen Tetap per Prodi",
+              "nativeQueryRef": "Median Dosen Tetap per Prodi",
+              "displayName": "Median dosen tetap / prodi"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

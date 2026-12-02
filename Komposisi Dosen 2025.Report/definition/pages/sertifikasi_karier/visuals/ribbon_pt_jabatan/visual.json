@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ribbon_pt_jabatan",
+  "position": {
+    "x": 856,
+    "y": 504,
+    "z": 7000,
+    "height": 204,
+    "width": 400,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "ribbonChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "kelompok"
+                }
+              },
+              "queryRef": "Prodi.kelompok",
+              "nativeQueryRef": "kelompok",
+              "active": true,
+              "displayName": "Kelompok PT"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "jabatan_akademik"
+                }
+              },
+              "queryRef": "Dosen.jabatan_akademik",
+              "nativeQueryRef": "jabatan_akademik",
+              "active": true,
+              "displayName": "Jabatan"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "Total Dosen"
+                }
+              },
+              "queryRef": "Dosen.Total Dosen",
+              "nativeQueryRef": "Total Dosen"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ribbon jabatan per kelompok PT'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Profesor PTN 9,2% vs PTS 1,7%'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "key_influencers_sertifikasi",
+  "position": {
+    "x": 24,
+    "y": 504,
+    "z": 6000,
+    "height": 204,
+    "width": 820,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "keyDriversVisual",
+    "query": {
+      "queryState": {
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "nm_stat_pegawai"
+                }
+              },
+              "queryRef": "Dosen.nm_stat_pegawai",
+              "nativeQueryRef": "nm_stat_pegawai"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "jabatan_akademik"
+                }
+              },
+              "queryRef": "Dosen.jabatan_akademik",
+              "nativeQueryRef": "jabatan_akademik"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "kelompok_usia"
+                }
+              },
+              "queryRef": "Dosen.kelompok_usia",
+              "nativeQueryRef": "kelompok_usia"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "pendidikan_s3"
+                }
+              },
+              "queryRef": "Dosen.pendidikan_s3",
+              "nativeQueryRef": "pendidikan_s3"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "jenis_kelamin"
+                }
+              },
+              "queryRef": "Dosen.jenis_kelamin",
+              "nativeQueryRef": "jenis_kelamin"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "nm_stat_aktif"
+                }
+              },
+              "queryRef": "Dosen.nm_stat_aktif",
+              "nativeQueryRef": "nm_stat_aktif"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "kelompok"
+                }
+              },
+              "queryRef": "Prodi.kelompok",
+              "nativeQueryRef": "kelompok"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prodi"
+                    }
+                  },
+                  "Property": "bidang_ilmu"
+                }
+              },
+              "queryRef": "Prodi.bidang_ilmu",
+              "nativeQueryRef": "bidang_ilmu"
+            }
+          ]
+        },
+        "Target": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dosen"
+                    }
+                  },
+                  "Property": "status_sertifikasi"
+                }
+              },
+              "queryRef": "Dosen.status_sertifikasi",
+              "nativeQueryRef": "status_sertifikasi"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "keyDrivers": [
+        {
+          "properties": {
+            "selectedAnalysis": {
+              "expr": {
+                "Literal": {
+                  "Value": "'keyInfluencers'"
+                }
+              }
+            },
+            "targetValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Sertifikasi'''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Apa yang memengaruhi status sertifikasi? (AI Key Influencers)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
